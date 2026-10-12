@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33b71fae31e6c7d438e8566dc713e666, type: 3}
+  m_Name: cactus_splat3_30kSteps_142k_splats
+  m_EditorClassIdentifier: Gaussians.ThreeD::Gaussians.ThreeD.GaussianSplat3DAsset
+  m_FormatVersion: 20231020
+  m_SplatCount: 139410
+  m_BoundsMin: {x: -0.85972357, y: -1.9547979, z: -0.7620435}
+  m_BoundsMax: {x: 0.9090525, y: 0.575601, z: 1.0177281}
+  m_DataHash:
+    serializedVersion: 2
+    Hash: 5dbbc8caaeca530e3756ad23b232ad21
+  m_BoundsIncludeSplatExtents: 1
+  m_RenderBoundsMin: {x: -3.9594798, y: -4.674815, z: -4.1947694}
+  m_RenderBoundsMax: {x: 4.4568195, y: 3.9298174, z: 4.1156845}
+  m_FloatSplats: {fileID: 0}
+  m_FloatSH: {fileID: 0}
+  m_FloatSHDegree: 0
+  m_FloatSHStorage: 0
+  m_PosFormat: 2
+  m_ScaleFormat: 2
+  m_SHFormat: 3
+  m_ColorFormat: 2
+  m_PosData: {fileID: 4900000, guid: e892b78e7faaa614f99418e7fe344425, type: 3}
+  m_ColorData: {fileID: 4900000, guid: 98b5015bde4737b4686c1626e69d77ee, type: 3}
+  m_OtherData: {fileID: 4900000, guid: f52d45f2e2a21e1429fba0a63e5340ee, type: 3}
+  m_SHData: {fileID: 4900000, guid: 2bf2a26d5596ec34b9fd0232c2cbdf2a, type: 3}
+  m_ChunkData: {fileID: 4900000, guid: 6e1fd3163151bd5498a47caccb4c5ab8, type: 3}
+  m_Cameras: []
