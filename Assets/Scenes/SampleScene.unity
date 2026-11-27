@@ -1802,6 +1802,7 @@ MonoBehaviour:
   runState: 1
   walkSpeed: 1.6
   runSpeed: 3.5
+  bubbleHeight: 2.1
 --- !u!1001 &335657613
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2081,6 +2082,7 @@ MonoBehaviour:
   runState: 1
   walkSpeed: 1.6
   runSpeed: 3.5
+  bubbleHeight: 2.4
 --- !u!1001 &402105045
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4038,7 +4040,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4483999970917742656, guid: dfb23d60f30c46847ba7815aa09e2567, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4483999970917742656, guid: dfb23d60f30c46847ba7815aa09e2567, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5353,6 +5355,10 @@ MonoBehaviour:
   dirtParticles: {fileID: 0}
   voiceSource: {fileID: 0}
   voiceVolume: 1
+  bubble: {fileID: 1790819546}
+  wellClearRadius: 1.5
+  smoothGlide: 1
+  glideArc: 0.4
 --- !u!4 &845285889
 Transform:
   m_ObjectHideFlags: 0
@@ -8631,6 +8637,7 @@ MonoBehaviour:
   runState: 1
   walkSpeed: 1.6
   runSpeed: 3.5
+  bubbleHeight: 1.3
 --- !u!1001 &1305019894
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10955,7 +10962,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: af3bcb1bc210fb342a4f8d126b34e037, type: 2}
+  - {fileID: 2100000, guid: 2136f51a06c6aa246b24bc76e6abfeaa, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -11224,6 +11231,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3416868783655305253, guid: 52571f68872914e24837210513edea1d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1790819546}
     - targetCorrespondingSourceObject: {fileID: 3859336324316773512, guid: 52571f68872914e24837210513edea1d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 219383358}
@@ -11231,6 +11241,32 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1221774372}
   m_SourcePrefab: {fileID: 100100000, guid: 52571f68872914e24837210513edea1d, type: 3}
+--- !u!1 &1790819545 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3416868783655305253, guid: 52571f68872914e24837210513edea1d, type: 3}
+  m_PrefabInstance: {fileID: 1790819544}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1790819546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790819545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 245e1ba488029a4468f723d8d0072870, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BubbleAnchor
+  canvasSize: {x: 1100, y: 520}
+  worldScale: 0.0015
+  referenceDistance: 3
+  minScale: 0.7
+  maxScale: 3
+  inFrontDistance: 2.2
+  inFrontDrop: 0.7
+  recenterAngle: 50
+  recenterSpeed: 3
 --- !u!1001 &1791760539
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12478,7 +12514,7 @@ Transform:
   m_GameObject: {fileID: 2058744982}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -1.8, y: 0.3, z: 0}
+  m_LocalPosition: {x: -3.2, y: 0.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

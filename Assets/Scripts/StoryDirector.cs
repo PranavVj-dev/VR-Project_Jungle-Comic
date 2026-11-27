@@ -24,15 +24,26 @@ public class StoryDirector : MonoBehaviour
     public AudioSource voiceSource;      // optional, one is created automatically if empty
     public float voiceVolume = 1f;
 
+    [Header("Speech bubbles")]
+    public BubbleAnchor bubble;          // the Canvas inside the Dialogue System, with BubbleAnchor on it
+
+    [Header("Walking")]
+    public float wellClearRadius = 1.5f; // animals steer around the well and boulder by this much
+
+    [Header("Cleo's movement (the player)")]
+    public bool smoothGlide = true;      // untick for a hard cut, which is more comfortable in a headset
+    public float glideArc = 0.4f;        // height of the little hop, in metres
+
     Actor[] actors;
     Vector3 boulderStartPos;
     Quaternion boulderStartRot;
     Vector3 waterScale = Vector3.one;
-    Coroutine boulderRoutine, waterRoutine;
+    Coroutine boulderRoutine, waterRoutine, glideRoutine;
 
     void Start()
     {
         actors = FindObjectsByType<Actor>(FindObjectsSortMode.None);
+        if (well != null) Actor.SetObstacle(well.position, wellClearRadius);
         if (runner == null) runner = FindFirstObjectByType<DialogueRunner>();
         if (boulder != null) { boulderStartPos = boulder.position; boulderStartRot = boulder.rotation; }
         if (water != null) { waterScale = water.transform.localScale; water.SetActive(false); }
@@ -82,12 +93,64 @@ public class StoryDirector : MonoBehaviour
         // <<speak L012 Sage>>  plays Resources/Voices/L012 from Sage's position
         // <<speak L013 Narrator>>  plays it as plain stereo
         runner.AddCommandHandler<string, string>("speak", Speak);
+
+        // <<bubble Sage>> puts the dialogue bubble over Sage. <<bubble Player>> puts it in front of you.
+        runner.AddCommandHandler<string>("bubble", BubbleFor);
+
+        // <<glide Rim 3>> moves Cleo (the player) smoothly to Marker_PlayerRim over 3 seconds
+        runner.AddCommandHandler<string, float>("glide", GlideCmd);
+    }
+
+    // ---------- speech bubble ----------
+
+    void BubbleFor(string who)
+    {
+        if (bubble == null) return;
+        var a = FindActor(who);
+        if (a != null) bubble.ShowAbove(a.transform, a.bubbleHeight);
+        else bubble.ShowInFront();   // Narrator, Cleo, Player
+    }
+
+    // ---------- Cleo's movement ----------
+
+    void GlideCmd(string markerName, float seconds)
+    {
+        var m = GameObject.Find("Marker_Player" + markerName);
+        if (m == null || playerRig == null)
+        {
+            Debug.LogWarning("StoryDirector: need Marker_Player" + markerName + " and a Player Rig assigned.");
+            return;
+        }
+        if (!smoothGlide || seconds <= 0.05f) { MovePlayer(markerName); return; }
+        if (glideRoutine != null) StopCoroutine(glideRoutine);
+        glideRoutine = StartCoroutine(Glide(m.transform.position, m.transform.eulerAngles.y, seconds));
+    }
+
+    IEnumerator Glide(Vector3 target, float yaw, float seconds)
+    {
+        Vector3 p0 = playerRig.position;
+        float y0 = playerRig.eulerAngles.y;
+        float t = 0f;
+        while (t < seconds)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.SmoothStep(0f, 1f, t / seconds);
+            Vector3 p = Vector3.Lerp(p0, target, k);
+            p.y += Mathf.Sin(k * Mathf.PI) * glideArc;   // a small hop on the way
+            playerRig.position = p;
+            playerRig.rotation = Quaternion.Euler(0f, Mathf.LerpAngle(y0, yaw, k), 0f);
+            yield return null;
+        }
+        playerRig.position = target;
+        playerRig.rotation = Quaternion.Euler(0f, yaw, 0f);
+        if (bubble != null) bubble.SnapToPlayer();   // bring the dialogue bubble along
     }
 
     // ---------- voice ----------
 
     void Speak(string clipId, string who)
     {
+        BubbleFor(who);   // the bubble follows the speaker even if there is no audio clip
         var clip = Resources.Load<AudioClip>("Voices/" + clipId);
         if (clip == null)
         {
@@ -187,6 +250,7 @@ public class StoryDirector : MonoBehaviour
         }
         playerRig.position = m.transform.position;
         playerRig.rotation = Quaternion.Euler(0f, m.transform.eulerAngles.y, 0f);
+        if (bubble != null) bubble.SnapToPlayer();   // bring the dialogue bubble along
     }
 
     // ---------- props ----------

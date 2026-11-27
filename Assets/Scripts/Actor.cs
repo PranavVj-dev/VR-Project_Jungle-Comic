@@ -21,6 +21,22 @@ public class Actor : MonoBehaviour
     public float walkSpeed = 1.6f;
     public float runSpeed = 3.5f;
 
+    [Header("Speech bubble")]
+    public float bubbleHeight = 2f;   // how far above the feet the bubble floats (Sage 2.1, Dash 2.4, Buster 1.3)
+
+    // The well and boulder are one round obstacle that every walker steers around.
+    // The Story Director sets this when the scene starts.
+    static Vector3 obstacleCenter;
+    static float obstacleRadius;
+    static bool hasObstacle;
+
+    public static void SetObstacle(Vector3 center, float radius)
+    {
+        obstacleCenter = center;
+        obstacleRadius = radius;
+        hasObstacle = radius > 0f;
+    }
+
     Animator anim;
     readonly Dictionary<string, AnimatorControllerParameterType> paramTypes =
         new Dictionary<string, AnimatorControllerParameterType>();
@@ -90,22 +106,54 @@ public class Actor : MonoBehaviour
     {
         StopMove();
         digging = false;
-        moveRoutine = StartCoroutine(WalkRoutine(target, run ? runSpeed : walkSpeed, run));
+        target.y = basePos.y;
+        moveRoutine = StartCoroutine(WalkRoutine(PlanPath(basePos, target), run ? runSpeed : walkSpeed, run));
     }
 
-    IEnumerator WalkRoutine(Vector3 target, float speed, bool run)
+    // If the straight line to the target would cut through the well, add one stop on the side
+    // the path was already leaning towards, so the animal walks around it.
+    List<Vector3> PlanPath(Vector3 from, Vector3 to)
     {
-        target.y = basePos.y;
-        SetLocomotion(true, run);
-        while (true)
+        var path = new List<Vector3>();
+        if (hasObstacle)
         {
-            Vector3 to = target - basePos;
-            to.y = 0f;
-            if (to.magnitude < 0.05f) break;
-            basePos += to.normalized * Mathf.Min(speed * Time.deltaTime, to.magnitude);
-            float yaw = Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg;
-            baseYaw = Mathf.LerpAngle(baseYaw, yaw, 8f * Time.deltaTime);
-            yield return null;
+            Vector3 c = obstacleCenter; c.y = from.y;
+            Vector3 ab = to - from; ab.y = 0f;
+            float len = ab.magnitude;
+            if (len > 0.01f)
+            {
+                Vector3 dir = ab / len;
+                float t = Mathf.Clamp(Vector3.Dot(c - from, dir), 0f, len);
+                Vector3 closest = from + dir * t;
+                bool startOutside = Vector3.Distance(from, c) > obstacleRadius * 0.95f;
+                bool endOutside = Vector3.Distance(to, c) > obstacleRadius * 0.95f;
+                if (Vector3.Distance(closest, c) < obstacleRadius && startOutside && endOutside)
+                {
+                    Vector3 perp = new Vector3(-dir.z, 0f, dir.x);
+                    float side = Vector3.Dot(closest - c, perp) >= 0f ? 1f : -1f;
+                    path.Add(c + perp * side * (obstacleRadius + 0.6f));
+                }
+            }
+        }
+        path.Add(to);
+        return path;
+    }
+
+    IEnumerator WalkRoutine(List<Vector3> path, float speed, bool run)
+    {
+        SetLocomotion(true, run);
+        foreach (var stop in path)
+        {
+            while (true)
+            {
+                Vector3 to = stop - basePos;
+                to.y = 0f;
+                if (to.magnitude < 0.08f) break;
+                basePos += to.normalized * Mathf.Min(speed * Time.deltaTime, to.magnitude);
+                float yaw = Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg;
+                baseYaw = Mathf.LerpAngle(baseYaw, yaw, 8f * Time.deltaTime);
+                yield return null;
+            }
         }
         SetLocomotion(false, false);
         moveRoutine = null;

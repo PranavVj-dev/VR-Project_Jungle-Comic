@@ -52,6 +52,7 @@ Buster the Dog: Don't worry! I've already dug six inches under the back edge! If
 
 title: dp1
 ---
+<<bubble Player>>
 -> Tease Buster and Dash
     <<jump dp1_tease>>
 -> Calm Dash down
@@ -130,7 +131,7 @@ Sage the Deer: Strength without strategy has only given us bruised shoulders and
 
 title: descend
 ---
-<<player Rim>>
+<<glide Rim 3>>
 <<speak L022 Narrator>>
 You slide down the vine and land silently on the stone rim.
 <<speak L023 Narrator>>
@@ -154,6 +155,7 @@ title: dp2
     <<speak L024 Sage>>
     Sage the Deer: Cleo... that log under the ridge. What is it doing there?
 <<endif>>
+<<bubble Player>>
 -> We need a lever.
     <<jump dp2_lever>>
 -> Buster's right. Keep digging. <<if $dig_tried == false>>
@@ -245,6 +247,7 @@ title: dp3
     <<speak L035 Sage>>
     Sage the Deer: Where would my weight do the most good, Cleo?
 <<endif>>
+<<bubble Player>>
 -> No biting. Buster and Dash, take the vine.
     <<jump dp3_canon>>
 -> Sage, take the vine. <<if $swap_tried == false>>
@@ -335,6 +338,7 @@ The rope creaks. Everyone is in place.
 
 title: dp4
 ---
+<<bubble Player>>
 -> Count it down.
     <<jump dp4_count>>
 -> Wait for my signal.
@@ -360,6 +364,7 @@ Cleo the Cat: Wait for my signal.
 <<shake Buster 1.5>>
 <<speak L049 Narrator>>
 The rope creaks. The sound is still low. Not yet.
+<<bubble Player>>
 -> Now!
     <<jump dp4_early>>
 -> Wait for it...
@@ -389,6 +394,7 @@ title: dp4_wait
 The creak climbs, higher and higher. This is the moment.
 <<shake Dash 1.2>>
 <<shake Buster 1.2>>
+<<bubble Player>>
 -> Now!
     <<jump lift_perfect>>
 -> Hold on... a little longer...
@@ -512,6 +518,7 @@ title: dp5
 ---
 <<speak L066 Sage>>
 Sage the Deer: There is plenty. Who drinks first?
+<<bubble Player>>
 -> Dash first.
     <<jump dp5_dash>>
 -> Buster first. He dug!
