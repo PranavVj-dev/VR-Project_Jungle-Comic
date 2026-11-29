@@ -32,13 +32,22 @@ public class StoryDirector : MonoBehaviour
 
     [Header("Cleo's movement (the player)")]
     public bool smoothGlide = true;      // untick for a hard cut, which is more comfortable in a headset
-    public float glideArc = 0.4f;        // height of the little hop, in metres
+    public float glideArc = 0.4f;        // height of the little hop, in metres (used when there is no vine)
+    public VineBuilder perchVine;        // optional: the glide follows this vine, and animals keep out of its way
+    public RimWalker walker;             // optional: lets the player walk on the stone ring
+    public bool walkAfterGlide = true;   // walking switches on when the glide ends
+    public float vineKeepClear = 0.8f;   // how far animals stay from the vine
+    public float playerKeepClear = 1.4f; // how far animals stay from the player
+
+    [Header("Title screen")]
+    public bool waitForTitle = true;     // the TitleScreen calls BeginStory when Start is pressed. Untick if you have no title screen
 
     Actor[] actors;
     Vector3 boulderStartPos;
     Quaternion boulderStartRot;
     Vector3 waterScale = Vector3.one;
     Coroutine boulderRoutine, waterRoutine, glideRoutine;
+    bool started;
 
     void Start()
     {
@@ -49,7 +58,38 @@ public class StoryDirector : MonoBehaviour
         if (water != null) { waterScale = water.transform.localScale; water.SetActive(false); }
 
         Register();
+        RegisterBlockers();
+        if (!waitForTitle) BeginStory();
+    }
+
+    // The title screen calls this when Start is pressed.
+    public void BeginStory()
+    {
+        if (started) return;
+        started = true;
         runner.StartDialogue(startNode);
+    }
+
+    void Update()
+    {
+        // animals use this to stay clear of the player and out of the lane between the player and the well
+        Actor.SetPlayer(Camera.main != null ? Camera.main.transform : playerRig, playerKeepClear);
+    }
+
+    // the vine becomes a chain of circles that animals will not walk or pace through
+    void RegisterBlockers()
+    {
+        Actor.ClearBlockers();
+        if (perchVine == null) return;
+        foreach (var p in perchVine.SamplePoints(10))
+        {
+            if (well != null)
+            {
+                Vector3 d = p - well.position; d.y = 0f;
+                if (d.magnitude < 2.8f) continue;   // keep the area around the well open
+            }
+            Actor.AddBlocker(p, vineKeepClear);
+        }
     }
 
     void Register()
@@ -99,6 +139,9 @@ public class StoryDirector : MonoBehaviour
 
         // <<glide Rim 3>> moves Cleo (the player) smoothly to Marker_PlayerRim over 3 seconds
         runner.AddCommandHandler<string, float>("glide", GlideCmd);
+
+        // <<move on>> lets the player walk on the stone ring. <<move off>> stops it.
+        runner.AddCommandHandler<string>("move", s => { if (walker != null) walker.SetMovement(IsOn(s)); });
     }
 
     // ---------- speech bubble ----------
@@ -121,7 +164,13 @@ public class StoryDirector : MonoBehaviour
             Debug.LogWarning("StoryDirector: need Marker_Player" + markerName + " and a Player Rig assigned.");
             return;
         }
-        if (!smoothGlide || seconds <= 0.05f) { MovePlayer(markerName); return; }
+        if (walker != null) walker.SetMovement(false);
+        if (!smoothGlide || seconds <= 0.05f)
+        {
+            MovePlayer(markerName);
+            if (walker != null && walkAfterGlide) walker.SetMovement(true);
+            return;
+        }
         if (glideRoutine != null) StopCoroutine(glideRoutine);
         glideRoutine = StartCoroutine(Glide(m.transform.position, m.transform.eulerAngles.y, seconds));
     }
@@ -130,13 +179,22 @@ public class StoryDirector : MonoBehaviour
     {
         Vector3 p0 = playerRig.position;
         float y0 = playerRig.eulerAngles.y;
+        bool onVine = perchVine != null && perchVine.HasCurve;   // follow the vine if there is one
         float t = 0f;
         while (t < seconds)
         {
             t += Time.deltaTime;
             float k = Mathf.SmoothStep(0f, 1f, t / seconds);
-            Vector3 p = Vector3.Lerp(p0, target, k);
-            p.y += Mathf.Sin(k * Mathf.PI) * glideArc;   // a small hop on the way
+            Vector3 p;
+            if (onVine)
+            {
+                p = perchVine.Evaluate(k);
+            }
+            else
+            {
+                p = Vector3.Lerp(p0, target, k);
+                p.y += Mathf.Sin(k * Mathf.PI) * glideArc;   // a small hop on the way
+            }
             playerRig.position = p;
             playerRig.rotation = Quaternion.Euler(0f, Mathf.LerpAngle(y0, yaw, k), 0f);
             yield return null;
@@ -144,6 +202,7 @@ public class StoryDirector : MonoBehaviour
         playerRig.position = target;
         playerRig.rotation = Quaternion.Euler(0f, yaw, 0f);
         if (bubble != null) bubble.SnapToPlayer();   // bring the dialogue bubble along
+        if (walker != null && walkAfterGlide) walker.SetMovement(true);
     }
 
     // ---------- voice ----------

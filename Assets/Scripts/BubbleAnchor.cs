@@ -2,10 +2,11 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Put this on the Canvas inside the Dialogue System.
-// It turns that canvas into a world-space speech bubble that floats above whoever is speaking,
-// always faces you, and grows a little with distance so it stays readable.
-// Narration, Cleo's lines and the choice menu appear in front of the player instead,
-// and drift back in front of you if you move or turn away from them.
+// It turns that canvas into a world-space speech bubble.
+//  - While the speaker is somewhere in front of you, the bubble hovers above their head,
+//    drawn on top of everything so trees, the boulder, the vine and other animals never hide it.
+//  - If the speaker is behind you or far off to one side, the bubble moves in front of you instead, so you can still read it.
+//  - Narration, Cleo's lines and the choice menu always appear in front of the player.
 // The Story Director moves it; you only need to add this component and assign it there.
 public class BubbleAnchor : MonoBehaviour
 {
@@ -16,6 +17,10 @@ public class BubbleAnchor : MonoBehaviour
     public float minScale = 0.7f;
     public float maxScale = 3f;
 
+    [Header("When the speaker is in view")]
+    public float speakerViewAngle = 75f;        // how far from straight ahead a speaker can be and still get a bubble above them
+    public float speakerViewHysteresis = 10f;   // stops the bubble flickering between the two modes
+
     [Header("In front of the player (narration, Cleo, choices)")]
     public float inFrontDistance = 2.2f;
     public float inFrontDrop = 0.7f;
@@ -25,6 +30,8 @@ public class BubbleAnchor : MonoBehaviour
     Canvas canvas;
     Transform follow;
     float followHeight;
+    bool speakerInView = true;
+    bool frontActive = true;
     Vector3 placed;        // where the in-front bubble currently is
     bool recentering;
 
@@ -43,6 +50,8 @@ public class BubbleAnchor : MonoBehaviour
         rt.pivot = new Vector2(0.5f, 0f);          // the bottom middle sits on the anchor point
         rt.sizeDelta = canvasSize;
         transform.localScale = Vector3.one * worldScale;
+
+        if (GetComponent<AlwaysOnTop>() == null) gameObject.AddComponent<AlwaysOnTop>();
         ShowInFront();
     }
 
@@ -50,6 +59,7 @@ public class BubbleAnchor : MonoBehaviour
     {
         follow = speaker;
         followHeight = height;
+        speakerInView = true;
     }
 
     public void ShowInFront()
@@ -58,12 +68,12 @@ public class BubbleAnchor : MonoBehaviour
         var cam = Camera.main;
         if (cam != null) placed = DesiredInFront(cam);
         recentering = false;
+        frontActive = true;
     }
 
     // Call this after the player has been moved, so the bubble is not left behind.
     public void SnapToPlayer()
     {
-        if (follow != null) return;
         var cam = Camera.main;
         if (cam != null) placed = DesiredInFront(cam);
         recentering = false;
@@ -85,14 +95,23 @@ public class BubbleAnchor : MonoBehaviour
         if (canvas != null && canvas.worldCamera == null) canvas.worldCamera = cam;
 
         Vector3 camPos = cam.transform.position;
-        Vector3 pos;
+        Vector3 pos = Vector3.zero;
+        bool useFront = follow == null;
 
         if (follow != null)
         {
-            pos = follow.position + Vector3.up * followHeight;
+            Vector3 head = follow.position + Vector3.up * followHeight;
+            float angle = Vector3.Angle(cam.transform.forward, head - camPos);
+            if (speakerInView && angle > speakerViewAngle + speakerViewHysteresis) speakerInView = false;
+            else if (!speakerInView && angle < speakerViewAngle - speakerViewHysteresis) speakerInView = true;
+            useFront = !speakerInView;
+            pos = head;
         }
-        else
+
+        if (useFront)
         {
+            if (!frontActive) { placed = DesiredInFront(cam); recentering = false; }
+
             // lazy follow: the bubble stays put while you read, and only drifts back
             // in front of you once it has been left behind or you have turned well away from it
             Vector3 desired = DesiredInFront(cam);
@@ -111,6 +130,7 @@ public class BubbleAnchor : MonoBehaviour
             }
             pos = placed;
         }
+        frontActive = useFront;
 
         transform.position = pos;
         Vector3 dir = pos - camPos;

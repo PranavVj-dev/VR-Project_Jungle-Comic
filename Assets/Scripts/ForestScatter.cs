@@ -21,6 +21,8 @@ public class ForestScatter : MonoBehaviour
     }
 
     public Transform center;   // the well
+    public Transform[] keepClear;        // the perch, the branch tree and the vine points: nothing is planted near these
+    public float keepClearRadius = 3f;
     public float groundY = 0f;
     public int seed = 7;
     public Layer[] layers;
@@ -45,6 +47,8 @@ public class ForestScatter : MonoBehaviour
                 float r = Mathf.Lerp(layer.innerRadius, layer.outerRadius, Mathf.Sqrt((float)rng.NextDouble()));
                 Vector3 pos = new Vector3(c.x + Mathf.Cos(angle) * r, groundY, c.z + Mathf.Sin(angle) * r);
 
+                if (IsKeptClear(pos)) continue;
+
 #if UNITY_EDITOR
                 GameObject go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, transform);
 #else
@@ -56,6 +60,18 @@ public class ForestScatter : MonoBehaviour
                 go.transform.localScale = Vector3.one * s;
             }
         }
+    }
+
+    bool IsKeptClear(Vector3 pos)
+    {
+        if (keepClear == null) return false;
+        foreach (var t in keepClear)
+        {
+            if (t == null) continue;
+            float dx = pos.x - t.position.x, dz = pos.z - t.position.z;
+            if (dx * dx + dz * dz < keepClearRadius * keepClearRadius) return true;
+        }
+        return false;
     }
 
     [ContextMenu("Clear")]

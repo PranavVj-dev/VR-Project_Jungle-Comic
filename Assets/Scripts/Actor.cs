@@ -24,11 +24,21 @@ public class Actor : MonoBehaviour
     [Header("Speech bubble")]
     public float bubbleHeight = 2f;   // how far above the feet the bubble floats (Sage 2.1, Dash 2.4, Buster 1.3)
 
-    // The well and boulder are one round obstacle that every walker steers around.
-    // The Story Director sets this when the scene starts.
-    static Vector3 obstacleCenter;
+    [Header("Personal space")]
+    public float bodyRadius = 0.6f;   // Sage 0.6, Dash 0.8, Buster 0.4. Animals are pushed apart if they get closer than the two radii added
+
+    // ---------- shared knowledge, set by the Story Director ----------
+
+    struct Blocker { public Vector3 center; public float radius; }
+
+    static readonly List<Actor> all = new List<Actor>();
+    static readonly List<Blocker> blockers = new List<Blocker>();   // the vine, as a chain of circles
+    static Vector3 obstacleCenter;   // the well and boulder
     static float obstacleRadius;
     static bool hasObstacle;
+    static Transform playerTransform;
+    static float playerClear = 1.4f;
+    static float corridorWidth = 1.4f;   // the lane between the player and the well that pacing animals stay out of
 
     public static void SetObstacle(Vector3 center, float radius)
     {
@@ -36,6 +46,21 @@ public class Actor : MonoBehaviour
         obstacleRadius = radius;
         hasObstacle = radius > 0f;
     }
+
+    public static void ClearBlockers() { blockers.Clear(); }
+
+    public static void AddBlocker(Vector3 center, float radius)
+    {
+        blockers.Add(new Blocker { center = center, radius = radius });
+    }
+
+    public static void SetPlayer(Transform player, float keepClear)
+    {
+        playerTransform = player;
+        playerClear = keepClear;
+    }
+
+    // ---------- own state ----------
 
     Animator anim;
     readonly Dictionary<string, AnimatorControllerParameterType> paramTypes =
@@ -65,6 +90,44 @@ public class Actor : MonoBehaviour
         baseYaw = transform.eulerAngles.y;
         bounceClock = 0f;
         bounceTotal = 0f;
+    }
+
+    void OnEnable() { all.Add(this); }
+    void OnDisable() { all.Remove(this); }
+
+    // ---------- geometry helpers ----------
+
+    static float Flat(Vector3 a, Vector3 b)
+    {
+        float dx = a.x - b.x, dz = a.z - b.z;
+        return Mathf.Sqrt(dx * dx + dz * dz);
+    }
+
+    static float DistToSegment(Vector3 p, Vector3 a, Vector3 b)
+    {
+        float abx = b.x - a.x, abz = b.z - a.z;
+        float len2 = abx * abx + abz * abz;
+        float t = 0f;
+        if (len2 > 0.0001f) t = Mathf.Clamp01(((p.x - a.x) * abx + (p.z - a.z) * abz) / len2);
+        float cx = a.x + abx * t, cz = a.z + abz * t;
+        float dx = p.x - cx, dz = p.z - cz;
+        return Mathf.Sqrt(dx * dx + dz * dz);
+    }
+
+    // used when pacing: is this spot somewhere an animal should not go?
+    static bool IsBlocked(Vector3 p, float margin)
+    {
+        if (hasObstacle && Flat(p, obstacleCenter) < obstacleRadius + margin) return true;
+        foreach (var b in blockers)
+            if (Flat(p, b.center) < b.radius + margin) return true;
+        if (playerTransform != null)
+        {
+            Vector3 cam = playerTransform.position;
+            if (Flat(p, cam) < playerClear) return true;
+            // the lane between you and the well stays clear, so nothing walks across your view of the story
+            if (hasObstacle && DistToSegment(p, cam, obstacleCenter) < corridorWidth * 0.5f) return true;
+        }
+        return false;
     }
 
     // ---------- animator helpers ----------
@@ -110,33 +173,71 @@ public class Actor : MonoBehaviour
         moveRoutine = StartCoroutine(WalkRoutine(PlanPath(basePos, target), run ? runSpeed : walkSpeed, run));
     }
 
-    // If the straight line to the target would cut through the well, add one stop on the side
-    // the path was already leaning towards, so the animal walks around it.
+    // Plans a route that goes around the well, the vine and the player instead of through them.
     List<Vector3> PlanPath(Vector3 from, Vector3 to)
     {
         var path = new List<Vector3>();
-        if (hasObstacle)
+        Vector3 cur = from;
+        for (int guard = 0; guard < 4; guard++)
         {
-            Vector3 c = obstacleCenter; c.y = from.y;
-            Vector3 ab = to - from; ab.y = 0f;
-            float len = ab.magnitude;
-            if (len > 0.01f)
-            {
-                Vector3 dir = ab / len;
-                float t = Mathf.Clamp(Vector3.Dot(c - from, dir), 0f, len);
-                Vector3 closest = from + dir * t;
-                bool startOutside = Vector3.Distance(from, c) > obstacleRadius * 0.95f;
-                bool endOutside = Vector3.Distance(to, c) > obstacleRadius * 0.95f;
-                if (Vector3.Distance(closest, c) < obstacleRadius && startOutside && endOutside)
-                {
-                    Vector3 perp = new Vector3(-dir.z, 0f, dir.x);
-                    float side = Vector3.Dot(closest - c, perp) >= 0f ? 1f : -1f;
-                    path.Add(c + perp * side * (obstacleRadius + 0.6f));
-                }
-            }
+            if (!FirstHit(cur, to, out Vector3 c, out float r)) break;
+            Vector3 stop = Detour(cur, to, c, r);
+            path.Add(stop);
+            cur = stop;
         }
         path.Add(to);
         return path;
+    }
+
+    // finds the first obstacle that the straight line from -> to would cut through
+    static bool FirstHit(Vector3 from, Vector3 to, out Vector3 hitCenter, out float hitRadius)
+    {
+        Vector3 bestCenter = Vector3.zero;
+        float bestRadius = 0f;
+        float bestT = float.MaxValue;
+        bool found = false;
+
+        Vector3 ab = to - from; ab.y = 0f;
+        float len = ab.magnitude;
+        if (len > 0.01f)
+        {
+            Vector3 dir = ab / len;
+
+            void Check(Vector3 c, float r)
+            {
+                Vector3 cc = new Vector3(c.x, from.y, c.z);
+                // if the start or the end is already inside the circle, ignore it (for example walking up to the water)
+                if (Flat(from, cc) <= r * 0.95f || Flat(to, cc) <= r * 0.95f) return;
+                float t = Mathf.Clamp(Vector3.Dot(cc - from, dir), 0f, len);
+                Vector3 closest = from + dir * t;
+                if (Flat(closest, cc) < r && t < bestT)
+                {
+                    bestT = t; bestCenter = cc; bestRadius = r; found = true;
+                }
+            }
+
+            if (hasObstacle) Check(obstacleCenter, obstacleRadius);
+            foreach (var b in blockers) Check(b.center, b.radius);
+            if (playerTransform != null) Check(playerTransform.position, playerClear);
+        }
+
+        hitCenter = bestCenter;
+        hitRadius = bestRadius;
+        return found;
+    }
+
+    // one stop on the side the path was already leaning towards
+    static Vector3 Detour(Vector3 from, Vector3 to, Vector3 c, float r)
+    {
+        Vector3 ab = to - from; ab.y = 0f;
+        Vector3 dir = ab.normalized;
+        float t = Mathf.Clamp(Vector3.Dot(c - from, dir), 0f, ab.magnitude);
+        Vector3 closest = from + dir * t;
+        Vector3 perp = new Vector3(-dir.z, 0f, dir.x);
+        float side = Vector3.Dot(closest - c, perp) >= 0f ? 1f : -1f;
+        Vector3 stop = c + perp * side * (r + 0.6f);
+        stop.y = from.y;
+        return stop;
     }
 
     IEnumerator WalkRoutine(List<Vector3> path, float speed, bool run)
@@ -159,6 +260,8 @@ public class Actor : MonoBehaviour
         moveRoutine = null;
     }
 
+    // Paces around the centre. If the next step would hit the vine, the well, the player
+    // or the lane between the player and the well, the animal turns around and paces the other way.
     // radius 0 means "use the distance I am at right now"
     public void Circle(Vector3 center, float radius)
     {
@@ -173,14 +276,35 @@ public class Actor : MonoBehaviour
         flat.y = 0f;
         if (radius <= 0.1f) radius = Mathf.Max(flat.magnitude, 1.5f);
         float angle = Mathf.Atan2(flat.z, flat.x);
+        float dir = 1f;
+        int blockedInARow = 0;
         SetLocomotion(true, false);
         while (true)
         {
-            angle += (walkSpeed / radius) * Time.deltaTime;
-            Vector3 p = center + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * radius;
+            float next = angle + dir * (walkSpeed / radius) * Time.deltaTime;
+            Vector3 p = center + new Vector3(Mathf.Cos(next), 0f, Mathf.Sin(next)) * radius;
             p.y = basePos.y;
+
+            if (IsBlocked(p, bodyRadius * 0.5f))
+            {
+                dir = -dir;
+                blockedInARow++;
+                if (blockedInARow > 1)
+                {
+                    // boxed in both ways: stand still for a moment, then try again
+                    SetLocomotion(false, false);
+                    yield return new WaitForSeconds(0.4f);
+                    SetLocomotion(true, false);
+                    blockedInARow = 0;
+                }
+                else yield return null;
+                continue;
+            }
+
+            blockedInARow = 0;
+            angle = next;
             basePos = p;
-            baseYaw = Mathf.Atan2(-Mathf.Sin(angle), Mathf.Cos(angle)) * Mathf.Rad2Deg;
+            baseYaw = Mathf.Atan2(-dir * Mathf.Sin(angle), dir * Mathf.Cos(angle)) * Mathf.Rad2Deg;
             yield return null;
         }
     }
@@ -240,6 +364,42 @@ public class Actor : MonoBehaviour
         else if (moveRoutine == null)
         {
             SetLocomotion(false, false);
+        }
+    }
+
+    // ---------- keeping apart ----------
+
+    void Update()
+    {
+        float k = Mathf.Min(1f, 10f * Time.deltaTime);
+
+        // animals never stand inside each other
+        foreach (var o in all)
+        {
+            if (o == this) continue;
+            Vector3 d = basePos - o.basePos; d.y = 0f;
+            float dist = d.magnitude;
+            float min = bodyRadius + o.bodyRadius;
+            if (dist < 0.001f) { basePos += new Vector3(0.02f, 0f, 0.02f); continue; }
+            if (dist < min) basePos += d / dist * (min - dist) * 0.5f * k;
+        }
+
+        // nor inside the well and boulder
+        if (hasObstacle)
+        {
+            Vector3 d = basePos - obstacleCenter; d.y = 0f;
+            float hard = obstacleRadius * 0.7f;
+            float dist = d.magnitude;
+            if (dist < hard && dist > 0.001f) basePos += d / dist * (hard - dist) * k;
+        }
+
+        // and they give the player some room
+        if (playerTransform != null)
+        {
+            Vector3 d = basePos - playerTransform.position; d.y = 0f;
+            float hard = playerClear * 0.7f;
+            float dist = d.magnitude;
+            if (dist < hard && dist > 0.001f) basePos += d / dist * (hard - dist) * k;
         }
     }
 
