@@ -119,7 +119,25 @@ public class ChoiceNavigator : MonoBehaviour
     {
         if (index >= options.Count || EventSystem.current == null) return;
         var target = options[index].gameObject;
-        ExecuteEvents.Execute(target, new BaseEventData(EventSystem.current), ExecuteEvents.submitHandler);
+        var data = new PointerEventData(EventSystem.current);
+        data.button = PointerEventData.InputButton.Left;
+        data.pointerPress = target;
+
+        // different versions of the option buttons listen for different events, so try each one in turn
+        if (ExecuteEvents.CanHandleEvent<ISubmitHandler>(target))
+        {
+            ExecuteEvents.Execute(target, data, ExecuteEvents.submitHandler);
+        }
+        else if (ExecuteEvents.CanHandleEvent<IPointerClickHandler>(target))
+        {
+            ExecuteEvents.Execute(target, data, ExecuteEvents.pointerClickHandler);
+        }
+        else
+        {
+            var button = target.GetComponentInParent<Button>();
+            if (button != null) button.onClick.Invoke();
+            else Debug.LogWarning("ChoiceNavigator: the highlighted choice '" + target.name + "' does not respond to submit or click.");
+        }
     }
 
     // Asks Yarn Spinner's Line Advancer to go to the next line.

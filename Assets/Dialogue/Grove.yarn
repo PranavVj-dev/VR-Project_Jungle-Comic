@@ -18,19 +18,30 @@ title: Start
 <<lean Sage on>>
 <<dig Buster on>>
 <<dirt on>>
+<<speak L001 Narrator>>
 Deep inside the Emerald Canopy, where banyan roots twist like frozen lightning, lies the Whispering Grove.
+<<speak L002 Narrator>>
 In the middle of the clearing sits a cracked stone well, the last cool water in the Great Dry Season.
+<<speak L003 Narrator>>
 Last night a tremor shook the ridge. A mossy boulder rolled down and sealed the well shut.
+<<speak L004 Narrator>>
 It is almost noon. Four friends have until the afternoon heat to move it.
+<<speak L005 Narrator>>
 Sage the deer, the grove's gentle elder, has pressed a shoulder against the stone and will not stop pushing.
+<<speak L006 Narrator>>
 Buster the dog, loyal, restless and always ready to dig, is already throwing red soil up at the boulder's base.
+<<speak L007 Narrator>>
 Dash the horse, practical and easily rattled, trots tight circles around the well.
+<<speak L008 Narrator>>
 And you are Cleo the cat, watching all of it from a branch above.
 <<shake Sage 1>>
+<<speak L009 Sage>>
 Sage the Deer: It... won't... budge an inch. The ridge gave way during last night's tremor, and this stone rests straight in the groove.
 <<shake Dash 0.6>>
+<<speak L010 Dash>>
 Dash the Horse: We don't have time for this, Sage! Look at the sun, it's almost noon! If we don't clear the well head before the afternoon heat sets in, the whole grove goes thirsty till dusk!
 <<bounce Buster 1>>
+<<speak L011 Buster>>
 Buster the Dog: Don't worry! I've already dug six inches under the back edge! If I can just reach the root system, I can burrow under the boulder and pop it out from below!
 <<jump dp1>>
 ===
@@ -54,14 +65,17 @@ title: dp1_tease
 ---
 <<set $tone to "tease">>
 <<set $rel_dash to $rel_dash - 1>>
+<<speak L012 Cleo>>
 Cleo the Cat: Buster, darling, you're burying your own hind legs, not moving a ten-ton rock. And Dash, running in circles is only making you thirstier.
 <<halt Buster>>
 <<halt Dash>>
 <<face Dash Player>>
 <<shake Dash 0.5>>
+<<speak L013 Dash>>
 Dash the Horse: Oh, and I suppose you have a grand plan from up in your comfortable tree, Cleo?
 <<lean Sage off>>
 <<face Sage Player>>
+<<speak L014 Sage>>
 Sage the Deer: Let her speak, Dash.
 <<jump ask_plan>>
 ===
@@ -70,12 +84,15 @@ title: dp1_calm
 ---
 <<set $tone to "calm">>
 <<set $rel_dash to $rel_dash + 1>>
+<<speak L015 Cleo>>
 Cleo the Cat: Dash, breathe. Circles won't help. Save that energy. We'll need it.
 <<halt Dash>>
 <<face Dash Player>>
+<<speak L016 Dash>>
 Dash the Horse: Right. Okay. I'm listening.
 <<lean Sage off>>
 <<face Sage Player>>
+<<speak L017 Sage>>
 Sage the Deer: Buster.
 <<halt Buster>>
 <<face Buster Player>>
@@ -86,12 +103,15 @@ title: dp1_look
 ---
 <<set $tone to "look">>
 <<set $rel_sage to $rel_sage + 1>>
+<<speak L018 Cleo>>
 Cleo the Cat: Hold on. Let me look first.
 <<halt Dash>>
 <<face Dash Player>>
+<<speak L019 Dash>>
 Dash the Horse: Looking won't move rocks!
 <<lean Sage off>>
 <<face Sage Player>>
+<<speak L020 Sage>>
 Sage the Deer: Let her look, Dash.
 <<jump ask_plan>>
 ===
@@ -100,6 +120,7 @@ title: ask_plan
 ---
 <<lean Sage off>>
 <<face Sage Player>>
+<<speak L021 Sage>>
 Sage the Deer: Strength without strategy has only given us bruised shoulders and dusty noses. What do your eyes see from up there, Cleo?
 <<jump descend>>
 ===
@@ -111,7 +132,9 @@ Sage the Deer: Strength without strategy has only given us bruised shoulders and
 title: descend
 ---
 <<glide Rim 3>>
+<<speak L022 Narrator>>
 You slide down the vine and land silently on the stone rim.
+<<speak L023 Narrator>>
 Up close, the boulder rests on a slick bed of wet moss, and something is wedged in the shadows behind it.
 <<if $tone == "look">>
     <<logglow on>>
@@ -129,6 +152,7 @@ title: dp2
     <<logglow on>>
 <<endif>>
 <<if $fails_plan >= 2>>
+    <<speak L024 Sage>>
     Sage the Deer: Cleo... that log under the ridge. What is it doing there?
 <<endif>>
 <<bubble Player>>
@@ -144,13 +168,16 @@ title: dp2_lever
 ---
 <<set $rel_sage to $rel_sage + 1>>
 <<logglow on>>
+<<speak L025 Cleo>>
 Cleo the Cat: I see a very heavy rock resting on a very slick layer of wet moss... and a sturdy hardwood log wedged right under the back ridge. We don't need to push it, Sage. We need a lever.
 <<halt Buster>>
 <<bounce Buster 2>>
+<<speak L026 Buster>>
 Buster the Dog: A lever? Can I bite it?!
 <<face Sage Log>>
 <<nod Sage>>
 <<face Dash Log>>
+<<speak L027 Sage>>
 Sage the Deer: Hm. So it is.
 <<jump dp3>>
 ===
@@ -161,18 +188,22 @@ title: dp2_dig
 <<set $fails_plan to $fails_plan + 1>>
 <<set $rel_buster to $rel_buster + 1>>
 <<set $rel_dash to $rel_dash - 1>>
+<<speak L028 Cleo>>
 Cleo the Cat: Buster's right. Dig, Buster. Maybe the roots give.
 <<dirt on>>
 <<dig Buster on>>
 <<wait 1.5>>
 <<boulder settle>>
 <<shake Dash 0.5>>
+<<speak L029 Sage>>
 Sage the Deer: Gently, little one. It is settling deeper.
 <<nod Sage>>
 <<dig Buster off>>
 <<dirt off>>
 <<shake Dash 0.6>>
+<<speak L030 Dash>>
 Dash the Horse: Deeper?! Wonderful.
+<<speak L031 Sage>>
 Sage the Deer: Cleo. Look again.
 <<jump dp2>>
 ===
@@ -182,6 +213,7 @@ title: dp2_push
 <<set $push_tried to true>>
 <<set $fails_plan to $fails_plan + 1>>
 <<set $rel_dash to $rel_dash - 1>>
+<<speak L032 Cleo>>
 Cleo the Cat: All together. Everyone push. On three. One, two, three.
 <<walk Dash PushDash 0>>
 <<walk Buster PushBuster 0>>
@@ -194,11 +226,13 @@ Cleo the Cat: All together. Everyone push. On three. One, two, three.
 <<shake Dash 1.2>>
 <<shake Buster 1.2>>
 <<wait 1.5>>
+<<speak L033 Sage>>
 Sage the Deer: That is what I have been doing, Cleo. Only now there are more of us.
 <<lean Dash off>>
 <<lean Buster off>>
 <<lean Sage off>>
 <<shake Dash 0.5>>
+<<speak L034 Dash>>
 Dash the Horse: We're wasting the morning!
 <<jump dp2>>
 ===
@@ -210,6 +244,7 @@ Dash the Horse: We're wasting the morning!
 title: dp3
 ---
 <<if $fails_roles >= 1>>
+    <<speak L035 Sage>>
     Sage the Deer: Where would my weight do the most good, Cleo?
 <<endif>>
 <<bubble Player>>
@@ -224,10 +259,13 @@ title: dp3
 title: dp3_canon
 ---
 <<set $rel_sage to $rel_sage + 1>>
+<<speak L036 Cleo>>
 Cleo the Cat: No, Buster. You and Dash pull the vine wrapped around the log's top end. Sage leans on the base, because a good lever turns even a deer's weight into a boulder's worth. And I... will make sure you all pull at the exact same second.
 <<bounce Buster 3>>
+<<speak L037 Buster>>
 Buster the Dog: Pull the vine! I can pull a vine!
 <<nod Sage>>
+<<speak L038 Sage>>
 Sage the Deer: Simple, clever, and precise. Let's get to work before Dash paces a hole straight through the jungle floor.
 <<jump setup>>
 ===
@@ -236,6 +274,7 @@ title: dp3_swap
 ---
 <<set $swap_tried to true>>
 <<set $fails_roles to $fails_roles + 1>>
+<<speak L039 Cleo>>
 Cleo the Cat: Sage, take the vine. Buster and Dash, lean on the base.
 <<walk Sage Vine_Buster 0>>
 <<walk Dash Base 0>>
@@ -244,7 +283,9 @@ Cleo the Cat: Sage, take the vine. Buster and Dash, lean on the base.
 <<fling Buster>>
 <<bounce Dash 1>>
 <<shake Dash 0.8>>
+<<speak L040 Sage>>
 Sage the Deer: Ah. I believe that was backwards.
+<<speak L041 Dash>>
 Dash the Horse: You think?!
 <<jump dp3>>
 ===
@@ -255,6 +296,7 @@ title: dp3_bite
 <<set $fails_roles to $fails_roles + 1>>
 <<set $rel_buster to $rel_buster + 1>>
 <<set $rel_sage to $rel_sage - 1>>
+<<speak L042 Cleo>>
 Cleo the Cat: Yes, Buster. Bite it. Go on. Show it who is boss.
 <<run Buster Log 0.8>>
 <<wait 2>>
@@ -262,8 +304,10 @@ Cleo the Cat: Yes, Buster. Bite it. Go on. Show it who is boss.
 <<wait 1.2>>
 <<dig Buster off>>
 <<shake Buster 0.8>>
+<<speak L043 Buster>>
 Buster the Dog: It tastes like... tree.
 <<nod Sage>>
+<<speak L044 Sage>>
 Sage the Deer: Cleo, darling, perhaps not.
 <<jump dp3>>
 ===
@@ -278,11 +322,13 @@ title: setup
 <<run Buster Vine_Buster 0>>
 <<walk Dash Vine_Dash 0>>
 <<walk Sage Base 0.5>>
+<<speak L045 Narrator>>
 Buster sprints to the vine. Dash takes it in his teeth. Sage walks to the log and leans onto it.
 <<wait 2>>
 <<face Buster Log>>
 <<face Dash Log>>
 <<lean Sage on>>
+<<speak L046 Narrator>>
 The rope creaks. Everyone is in place.
 <<jump dp4>>
 ===
@@ -305,6 +351,7 @@ title: dp4
 title: dp4_count
 ---
 <<set $count to "full">>
+<<speak L047 Cleo>>
 Cleo the Cat: Count it down. Three... two... one... pull!
 <<jump lift_good>>
 ===
@@ -312,9 +359,11 @@ Cleo the Cat: Count it down. Three... two... one... pull!
 title: dp4_signal
 ---
 <<set $count to "call">>
+<<speak L048 Cleo>>
 Cleo the Cat: Wait for my signal.
 <<shake Dash 1.5>>
 <<shake Buster 1.5>>
+<<speak L049 Narrator>>
 The rope creaks. The sound is still low. Not yet.
 <<bubble Player>>
 -> Now!
@@ -328,7 +377,9 @@ title: dp4_early
 <<set $early to $early + 1>>
 <<fling Buster>>
 <<shake Dash 0.8>>
+<<speak L050 Narrator>>
 The vine slips. Buster tumbles into the dirt.
+<<speak L051 Sage>>
 Sage the Deer: Together, Cleo. Together.
 <<if $early >= 2>>
     <<jump lift_rough>>
@@ -340,6 +391,7 @@ Sage the Deer: Together, Cleo. Together.
 
 title: dp4_wait
 ---
+<<speak L052 Narrator>>
 The creak climbs, higher and higher. This is the moment.
 <<shake Dash 1.2>>
 <<shake Buster 1.2>>
@@ -353,6 +405,7 @@ The creak climbs, higher and higher. This is the moment.
 title: dp4_late
 ---
 <<shake Dash 1>>
+<<speak L053 Dash>>
 Dash the Horse: Cleo! My legs are shaking!
 <<jump lift_good>>
 ===
@@ -360,6 +413,7 @@ Dash the Horse: Cleo! My legs are shaking!
 title: dp4_rush
 ---
 <<set $count to "rush">>
+<<speak L054 Cleo>>
 Cleo the Cat: Pull! Right now!
 <<jump lift_rough>>
 ===
@@ -374,6 +428,7 @@ title: lift_perfect
 <<dig Buster on>>
 <<lean Dash on>>
 <<lean Sage on>>
+<<speak L055 Narrator>>
 The three heave as one. The log arcs, and the boulder pops free.
 <<boulder tip>>
 <<wait 1.2>>
@@ -381,6 +436,7 @@ The three heave as one. The log arcs, and the boulder pops free.
 <<wait 2.6>>
 <<water on>>
 <<wait 1.2>>
+<<speak L056 Sage>>
 Sage the Deer: Not a heartbeat apart.
 <<jump payoff>>
 ===
@@ -391,6 +447,7 @@ title: lift_good
 <<dig Buster on>>
 <<lean Dash on>>
 <<lean Sage on>>
+<<speak L057 Narrator>>
 They heave together. The boulder tips, wobbles, and rolls aside.
 <<boulder tip>>
 <<wait 1.4>>
@@ -398,6 +455,7 @@ They heave together. The boulder tips, wobbles, and rolls aside.
 <<wait 2.6>>
 <<water on>>
 <<wait 1.2>>
+<<speak L058 Sage>>
 Sage the Deer: Well pulled, all.
 <<jump payoff>>
 ===
@@ -408,10 +466,12 @@ title: lift_rough
 <<dig Buster on>>
 <<lean Dash on>>
 <<lean Sage on>>
+<<speak L059 Narrator>>
 The heave is ragged. The log skids, and the boulder rocks back into its groove.
 <<boulder rock>>
 <<shake Dash 1>>
 <<wait 1.2>>
+<<speak L060 Sage>>
 Sage the Deer: Again! Together this time!
 <<boulder tip>>
 <<wait 1.4>>
@@ -420,6 +480,7 @@ Sage the Deer: Again! Together this time!
 <<water on>>
 <<wait 1>>
 <<shake Dash 0.8>>
+<<speak L061 Dash>>
 Dash the Horse: We will not discuss my knees.
 <<jump payoff>>
 ===
@@ -436,11 +497,15 @@ title: payoff
 <<dirt off>>
 <<halt Dash>>
 <<bounce Buster 3>>
+<<speak L062 Sage>>
 Sage the Deer: Cool water. Cleo, your lever has saved the grove.
+<<speak L063 Buster>>
 Buster the Dog: WATER! Is it deep? Can I jump in?!
 <<if $rel_dash >= 0>>
+    <<speak L064 Dash>>
     Dash the Horse: I take back everything I said about the tree, Cleo.
 <<else>>
+    <<speak L065 Dash>>
     Dash the Horse: Fine. The tree has its uses.
 <<endif>>
 <<jump dp5>>
@@ -452,6 +517,7 @@ Buster the Dog: WATER! Is it deep? Can I jump in?!
 
 title: dp5
 ---
+<<speak L066 Sage>>
 Sage the Deer: There is plenty. Who drinks first?
 <<bubble Player>>
 -> Dash first.
@@ -468,10 +534,12 @@ title: dp5_dash
 ---
 <<set $drinks_first to "dash">>
 <<set $rel_dash to $rel_dash + 1>>
+<<speak L067 Cleo>>
 Cleo the Cat: Dash first.
 <<walk Dash Water 1.4>>
 <<wait 2>>
 <<nod Dash>>
+<<speak L068 Dash>>
 Dash the Horse: Thank you, Cleo.
 <<jump finale>>
 ===
@@ -480,10 +548,12 @@ title: dp5_buster
 ---
 <<set $drinks_first to "buster">>
 <<set $rel_buster to $rel_buster + 1>>
+<<speak L069 Cleo>>
 Cleo the Cat: Buster first. He dug!
 <<run Buster Water 1.0>>
 <<wait 2>>
 <<bounce Buster 3>>
+<<speak L070 Buster>>
 Buster the Dog: I knew the hole would pay off!
 <<jump finale>>
 ===
@@ -492,10 +562,12 @@ title: dp5_sage
 ---
 <<set $drinks_first to "sage">>
 <<set $rel_sage to $rel_sage + 1>>
+<<speak L071 Cleo>>
 Cleo the Cat: Sage first. All that pushing.
 <<walk Sage Water 1.2>>
 <<wait 2>>
 <<nod Sage>>
+<<speak L072 Sage>>
 Sage the Deer: A kind thought, little cat.
 <<jump finale>>
 ===
@@ -504,8 +576,10 @@ title: dp5_cleo
 ---
 <<set $drinks_first to "cleo">>
 <<set $rel_dash to $rel_dash - 1>>
+<<speak L073 Cleo>>
 Cleo the Cat: Me, obviously.
 <<nod Sage>>
+<<speak L074 Sage>>
 Sage the Deer: Of course she did.
 <<shake Dash 0.5>>
 <<jump finale>>
@@ -515,5 +589,6 @@ title: finale
 ---
 <<halt Dash>>
 <<halt Buster>>
+<<speak L075 Narrator>>
 The four friends gather at the well, and the Whispering Grove drinks again.
 ===

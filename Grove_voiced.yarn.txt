@@ -276,9 +276,9 @@ title: dp3_swap
 <<set $fails_roles to $fails_roles + 1>>
 <<speak L039 Cleo>>
 Cleo the Cat: Sage, take the vine. Buster and Dash, lean on the base.
-<<walk Sage Vine 0.4>>
-<<walk Dash Base 0.6>>
-<<run Buster Base 0.9>>
+<<walk Sage Vine_Buster 0>>
+<<walk Dash Base 0>>
+<<run Buster Base2 0>>
 <<wait 3>>
 <<fling Buster>>
 <<bounce Dash 1>>
@@ -318,8 +318,9 @@ Sage the Deer: Cleo, darling, perhaps not.
 
 title: setup
 ---
-<<run Buster Vine 0.3>>
-<<walk Dash Vine 1.2>>
+<<move off>>
+<<run Buster Vine_Buster 0>>
+<<walk Dash Vine_Dash 0>>
 <<walk Sage Base 0.5>>
 <<speak L045 Narrator>>
 Buster sprints to the vine. Dash takes it in his teeth. Sage walks to the log and leans onto it.
@@ -383,7 +384,7 @@ Sage the Deer: Together, Cleo. Together.
 <<if $early >= 2>>
     <<jump lift_rough>>
 <<else>>
-    <<run Buster Vine 0.3>>
+    <<run Buster Vine_Buster 0>>
     <<jump dp4_signal>>
 <<endif>>
 ===

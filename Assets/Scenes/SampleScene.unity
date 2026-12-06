@@ -3226,7 +3226,7 @@ MonoBehaviour:
   center: {fileID: 1779294743}
   innerRadius: 1.4
   outerRadius: 2.4
-  rimHeight: 0.3
+  rimHeight: 0
   speed: 1.3
   movementEnabled: 0
 --- !u!4 &504618476
@@ -4216,7 +4216,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 1663725000}
+  - {fileID: 2118593692}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4253,42 +4253,42 @@ LineRenderer:
   - {x: -4.6782413, y: 1.0003473, z: 3.4375002}
   - {x: -4.5865164, y: 0.9751303, z: 3.3159723}
   - {x: -4.5, y: 0.95, z: 3.2}
-  - {x: -4.4157114, y: 0.9238571, z: 3.0852432}
-  - {x: -4.329861, y: 0.89571756, z: 2.9666667}
-  - {x: -4.2429686, y: 0.8660156, z: 2.8453126}
-  - {x: -4.1555552, y: 0.83518517, z: 2.722222}
-  - {x: -4.068143, y: 0.80366033, z: 2.5984375}
-  - {x: -3.98125, y: 0.77187496, z: 2.4750001}
-  - {x: -3.8953993, y: 0.74026334, z: 2.3529515}
-  - {x: -3.811111, y: 0.7092593, z: 2.2333336}
-  - {x: -3.7289064, y: 0.67929685, z: 2.1171875}
-  - {x: -3.6493056, y: 0.6508101, z: 2.0055559}
-  - {x: -3.5728297, y: 0.6242332, z: 1.8994794}
+  - {x: -4.4157114, y: 0.9244937, z: 3.0852432}
+  - {x: -4.329861, y: 0.8980324, z: 2.9666667}
+  - {x: -4.2429686, y: 0.87070316, z: 2.8453126}
+  - {x: -4.1555552, y: 0.84259254, z: 2.722222}
+  - {x: -4.068143, y: 0.81378764, z: 2.5984375}
+  - {x: -3.98125, y: 0.784375, z: 2.4750001}
+  - {x: -3.8953993, y: 0.75444156, z: 2.3529515}
+  - {x: -3.811111, y: 0.72407407, z: 2.2333336}
+  - {x: -3.7289064, y: 0.6933593, z: 2.1171875}
+  - {x: -3.6493056, y: 0.6623843, z: 2.0055559}
+  - {x: -3.5728297, y: 0.6312355, z: 1.8994794}
   - {x: -3.5, y: 0.6, z: 1.8}
-  - {x: -3.4308448, y: 0.5777633, z: 1.7065394}
-  - {x: -3.3648148, y: 0.5568287, z: 1.6175925}
-  - {x: -3.3015623, y: 0.5371094, z: 1.5328125}
-  - {x: -3.2407408, y: 0.5185186, z: 1.4518517}
-  - {x: -3.182002, y: 0.50096935, z: 1.3743632}
-  - {x: -3.125, y: 0.48437506, z: 1.2999998}
-  - {x: -3.0693865, y: 0.46864876, z: 1.2284143}
-  - {x: -3.014815, y: 0.45370373, z: 1.1592591}
-  - {x: -2.9609375, y: 0.43945318, z: 1.0921873}
-  - {x: -2.9074075, y: 0.42581028, z: 1.0268518}
-  - {x: -2.8538773, y: 0.4126881, z: 0.9629048}
-  - {x: -2.8, y: 0.4, z: 0.9}
-  - {x: -2.7445893, y: 0.38784724, z: 0.83758676}
-  - {x: -2.6872685, y: 0.37638888, z: 0.77569443}
-  - {x: -2.6289062, y: 0.36562502, z: 0.71484375}
-  - {x: -2.5703702, y: 0.35555556, z: 0.65555555}
-  - {x: -2.512529, y: 0.34618056, z: 0.59835064}
-  - {x: -2.45625, y: 0.3375, z: 0.54375}
-  - {x: -2.4024014, y: 0.3295139, z: 0.49227425}
-  - {x: -2.3518517, y: 0.32222226, z: 0.4444444}
-  - {x: -2.3054686, y: 0.315625, z: 0.40078115}
-  - {x: -2.26412, y: 0.30972224, z: 0.36180544}
-  - {x: -2.2286744, y: 0.3045139, z: 0.3280381}
-  - {x: -2.2, y: 0.3, z: 0.3}
+  - {x: -3.4308448, y: 0.56778073, z: 1.7065394}
+  - {x: -3.3648148, y: 0.53391206, z: 1.6175925}
+  - {x: -3.3015623, y: 0.49882814, z: 1.5328125}
+  - {x: -3.2407408, y: 0.46296299, z: 1.4518517}
+  - {x: -3.182002, y: 0.4267506, z: 1.3743632}
+  - {x: -3.125, y: 0.39062503, z: 1.2999998}
+  - {x: -3.0693865, y: 0.35502028, z: 1.2284143}
+  - {x: -3.014815, y: 0.3203704, z: 1.1592591}
+  - {x: -2.9609375, y: 0.2871094, z: 1.0921873}
+  - {x: -2.9074075, y: 0.25567132, z: 1.0268518}
+  - {x: -2.8538773, y: 0.2264902, z: 0.9629048}
+  - {x: -2.8, y: 0.2, z: 0.9}
+  - {x: -2.7445893, y: 0.17569444, z: 0.83758676}
+  - {x: -2.6872685, y: 0.15277779, z: 0.77569443}
+  - {x: -2.6289062, y: 0.13125, z: 0.71484375}
+  - {x: -2.5703702, y: 0.111111104, z: 0.65555555}
+  - {x: -2.512529, y: 0.092361115, z: 0.59835064}
+  - {x: -2.45625, y: 0.075, z: 0.54375}
+  - {x: -2.4024014, y: 0.05902779, z: 0.49227425}
+  - {x: -2.3518517, y: 0.04444444, z: 0.4444444}
+  - {x: -2.3054686, y: 0.031250007, z: 0.40078115}
+  - {x: -2.26412, y: 0.019444458, z: 0.36180544}
+  - {x: -2.2286744, y: 0.009027794, z: 0.3280381}
+  - {x: -2.2, y: 0, z: 0.3}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 1
@@ -5484,7 +5484,7 @@ Transform:
   m_GameObject: {fileID: 838545316}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.2, y: 0.3, z: 0.3}
+  m_LocalPosition: {x: -2.2, y: 0, z: 0.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10334,7 +10334,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!136 &1538413733
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -11028,60 +11028,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 135, z: 0}
---- !u!21 &1663725000
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Universal Render Pipeline/Unlit
-  m_Shader: {fileID: 4800000, guid: 650dd9526735d5b46b79224bc6e94025, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _BaseMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _AddPrecomputedVelocity: 0
-    - _AlphaClip: 0
-    - _AlphaToMask: 0
-    - _Blend: 0
-    - _BlendOp: 0
-    - _Cull: 2
-    - _Cutoff: 0.5
-    - _DstBlend: 0
-    - _DstBlendAlpha: 0
-    - _QueueOffset: 0
-    - _SampleGI: 0
-    - _SrcBlend: 1
-    - _SrcBlendAlpha: 1
-    - _Surface: 0
-    - _XRMotionVectorsPass: 1
-    - _ZWrite: 1
-    m_Colors:
-    - _BaseColor: {r: 0.25, g: 0.38, b: 0.15, a: 1}
-    - _Color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!1001 &1688807605
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13775,7 +13721,7 @@ Transform:
   m_GameObject: {fileID: 2058744982}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -2.2, y: 0.3, z: 0.3}
+  m_LocalPosition: {x: -2.2, y: 0, z: 0.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13929,6 +13875,62 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5263b78d99d6bd0489f0ef64b6723961, type: 3}
   m_PrefabInstance: {fileID: 2111833040}
   m_PrefabAsset: {fileID: 0}
+--- !u!21 &2118593692
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Universal Render Pipeline/Unlit
+  m_Shader: {fileID: 4800000, guid: 650dd9526735d5b46b79224bc6e94025, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AddPrecomputedVelocity: 0
+    - _AlphaClip: 0
+    - _AlphaToMask: 0
+    - _Blend: 0
+    - _BlendOp: 0
+    - _Cull: 2
+    - _Cutoff: 0.5
+    - _DstBlend: 0
+    - _DstBlendAlpha: 0
+    - _QueueOffset: 0
+    - _SampleGI: 0
+    - _SrcBlend: 1
+    - _SrcBlendAlpha: 1
+    - _Surface: 0
+    - _XRMotionVectorsPass: 1
+    - _ZWrite: 1
+    m_Colors:
+    - _BaseColor: {r: 0.25, g: 0.38, b: 0.15, a: 1}
+    - _Color: {r: 0.24999997, g: 0.37999994, b: 0.14999998, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!1001 &2121939597
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14102,7 +14104,7 @@ Transform:
   m_GameObject: {fileID: 2142884279}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.8, y: 0.4, z: 0.9}
+  m_LocalPosition: {x: -2.8, y: 0.2, z: 0.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
