@@ -53,11 +53,11 @@ Buster the Dog: Don't worry! I've already dug six inches under the back edge! If
 title: dp1
 ---
 <<bubble Player>>
--> Tease Buster and Dash
+-> Buster, you're burying your own legs.
     <<jump dp1_tease>>
--> Calm Dash down
+-> Dash, breathe. Circles won't help.
     <<jump dp1_calm>>
--> Look first, say nothing
+-> Hold on. Let me look first.
     <<jump dp1_look>>
 ===
 

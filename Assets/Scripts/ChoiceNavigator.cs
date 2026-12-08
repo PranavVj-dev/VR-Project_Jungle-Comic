@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -55,6 +56,24 @@ public class ChoiceNavigator : MonoBehaviour
         press.performed -= OnPress;
         enter.performed -= OnEnter;
         stick.Disable(); keys.Disable(); press.Disable(); enter.Disable();
+    }
+
+    // used by VoiceChoice
+    public int OptionCount { get { return options.Count; } }
+
+    public string OptionText(int i)
+    {
+        if (i < 0 || i >= options.Count) return "";
+        var t = options[i].GetComponentInChildren<TMP_Text>(true);
+        return t != null ? t.text : options[i].gameObject.name;
+    }
+
+    public void ChooseIndex(int i)
+    {
+        if (i < 0 || i >= options.Count) return;
+        index = i;
+        Highlight();
+        Choose();
     }
 
     void Start()
